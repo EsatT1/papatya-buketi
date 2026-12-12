@@ -1,0 +1,279 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+:root {
+    --bg-center: #5d1828;
+    --bg-mid: #3a0c17;
+    --bg-edge: #1c040a;
+    --cream: #fff7ec;
+    --soft-pink: #f4c6c8;
+    --gold: #f6d37b;
+}
+
+html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 42%, var(--bg-center) 0%, var(--bg-mid) 55%, var(--bg-edge) 100%);
+    font-family: 'Montserrat', sans-serif;
+    color: var(--cream);
+    user-select: none;
+}
+
+/* Giriş Ekranı */
+#intro-screen {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: radial-gradient(circle at 50% 42%, var(--bg-center) 0%, var(--bg-mid) 58%, var(--bg-edge) 100%);
+    transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.85s;
+}
+
+#intro-screen.fade-out {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.intro-card {
+    max-width: 360px;
+    width: 100%;
+    text-align: center;
+    padding: 36px 26px;
+    border-radius: 28px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 235, 220, 0.14);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.intro-flower {
+    font-size: 3.2rem;
+    line-height: 1;
+    margin-bottom: 14px;
+    animation: gentleFloat 3s ease-in-out infinite;
+}
+
+.intro-tag {
+    font-size: 0.72rem;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    color: var(--soft-pink);
+    margin-bottom: 8px;
+}
+
+.intro-card h2 {
+    font-family: 'Caveat', cursive;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--cream);
+    margin-bottom: 8px;
+}
+
+.intro-desc {
+    font-size: 0.86rem;
+    color: rgba(255, 247, 236, 0.78);
+    margin-bottom: 24px;
+    line-height: 1.5;
+}
+
+#start-btn {
+    appearance: none;
+    border: none;
+    cursor: pointer;
+    padding: 13px 30px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #2b0710;
+    background: linear-gradient(135deg, #fff1d0 0%, var(--gold) 100%);
+    box-shadow: 0 10px 28px rgba(246, 211, 123, 0.28);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+#start-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 14px 34px rgba(246, 211, 123, 0.4);
+}
+
+#start-btn:active {
+    transform: scale(0.97);
+}
+
+/* Ana Sahne */
+#scene {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: clamp(20px, 4vh, 44px) 18px clamp(18px, 3.2vh, 30px);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.ambient-glow {
+    position: absolute;
+    width: min(520px, 90vw);
+    height: min(520px, 90vw);
+    top: 48%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 198, 204, 0.14) 0%, rgba(255, 198, 204, 0) 70%);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Mesaj Alanı */
+.message-box {
+    position: relative;
+    z-index: 3;
+    max-width: 540px;
+    text-align: center;
+    padding: 0 8px;
+}
+
+#main-message {
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.75rem, 5.2vw, 2.65rem);
+    line-height: 1.18;
+    font-weight: 700;
+    color: var(--cream);
+    text-shadow: 0 4px 22px rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1), transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+#sub-message {
+    margin-top: 6px;
+    font-size: clamp(0.82rem, 2.7vw, 1.02rem);
+    font-weight: 400;
+    letter-spacing: 0.4px;
+    color: var(--soft-pink);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+    opacity: 0;
+    transform: translateY(12px);
+    transition: opacity 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1) 0.45s;
+}
+
+.message-box.visible #main-message,
+.message-box.visible #sub-message {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Canvas */
+#bouquet-canvas {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 560px;
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+/* Alt Müzik Göstergesi ve Butonu */
+.music-pill {
+    position: relative;
+    z-index: 3;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 8px 6px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 235, 220, 0.15);
+    backdrop-filter: blur(8px);
+    font-size: 0.76rem;
+    color: rgba(255, 247, 236, 0.9);
+    opacity: 0;
+    transition: opacity 1s ease 0.6s;
+}
+
+#scene.started .music-pill {
+    opacity: 1;
+}
+
+.eq-bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+}
+
+.eq-bars i {
+    display: block;
+    width: 2.5px;
+    height: 5px;
+    border-radius: 99px;
+    background: var(--gold);
+    animation: eqBounce 1.1s ease-in-out infinite;
+}
+
+.eq-bars i:nth-child(2) {
+    animation-delay: 0.2s;
+    height: 10px;
+}
+
+.eq-bars i:nth-child(3) {
+    animation-delay: 0.4s;
+    height: 7px;
+}
+
+.music-pill.paused .eq-bars i {
+    animation: none;
+    height: 4px;
+    opacity: 0.35;
+}
+
+#music-toggle-btn {
+    appearance: none;
+    border: 1px solid rgba(255, 235, 220, 0.18);
+    background: rgba(255, 241, 208, 0.14);
+    color: var(--cream);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 0.68rem;
+    line-height: 1;
+    transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+
+#music-toggle-btn:hover {
+    background: var(--gold);
+    color: #2b0710;
+    transform: scale(1.06);
+}
+
+#music-toggle-btn:active {
+    transform: scale(0.95);
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes eqBounce {
+    0%, 100% { height: 4px; opacity: 0.65; }
+    50% { height: 12px; opacity: 1; }
+}

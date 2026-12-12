@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>İlk Ayımız Kutlu Olsun 🌼</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+    <!-- Giriş Ekranı -->
+    <div id="intro-screen">
+        <div class="intro-card">
+            <div class="intro-flower">🌼</div>
+            <p class="intro-tag">1. Ay Sürprizi</p>
+            <h2>Senin için bir şey hazırladım</h2>
+            <p class="intro-desc">Hazırsan tek dokunuşla açabilirsin.</p>
+            <button id="start-btn" type="button">Buketi Aç</button>
+        </div>
+    </div>
+
+    <!-- Ana Sahne -->
+    <main id="scene" class="hidden" aria-live="polite">
+        <div class="ambient-glow"></div>
+
+        <header class="message-box">
+            <h1 id="main-message">Hiç solmayacak papatyalarımız, ilk ayımızın en güzel hatırası olsun. 🌼</h1>
+            <p id="sub-message">İlk ayımız kutlu olsun sevgilim... ❤️</p>
+        </header>
+
+        <canvas id="bouquet-canvas"></canvas>
+
+        <footer class="music-pill">
+            <span class="eq-bars" aria-hidden="true">
+                <i></i><i></i><i></i>
+            </span>
+            <span id="music-label">Yaşar – Divane</span>
+            <button id="music-toggle-btn" type="button" aria-label="Müziği durdur veya oynat" title="Durdur / Oynat">
+                <span id="music-toggle-icon" aria-hidden="true">❚❚</span>
+            </button>
+        </footer>
+    </main>
+
+    <audio id="bg-music" preload="auto">
+        <source src="yasar-divane.mpeg" type="video/mp4" />
+        <source src="yasar-divane.mpeg" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
