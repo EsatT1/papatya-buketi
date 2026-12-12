@@ -20,6 +20,7 @@
     let startTime = null;
     let messageShown = false;
     let initialSeekDone = false;
+    let hasStarted = false;
 
     const clamp01 = (v) => Math.max(0, Math.min(1, v));
     const progressAt = (t, start, duration) => clamp01((t - start) / duration);
@@ -93,8 +94,10 @@
 
     function resizeCanvas() {
         const rect = canvas.getBoundingClientRect();
-        width = Math.max(300, rect.width);
-        height = Math.max(320, rect.height);
+        const fallbackW = window.innerWidth - 36;
+        const fallbackH = Math.max(240, window.innerHeight * 0.58);
+        width = rect.width > 50 ? rect.width : Math.max(300, fallbackW);
+        height = rect.height > 50 ? rect.height : fallbackH;
         dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         canvas.width = Math.round(width * dpr);
@@ -462,6 +465,7 @@
 
     function render(now) {
         if (!startTime) startTime = now;
+        if (!width || !height) resizeCanvas();
         const elapsed = (now - startTime) / 1000;
 
         enforceSegmentBounds();
@@ -488,10 +492,12 @@
     }
 
     function startExperience() {
+        if (hasStarted) return;
+        hasStarted = true;
+
         introScreen.classList.add('fade-out');
         scene.classList.remove('hidden');
         scene.classList.add('started');
-        resizeCanvas();
 
         initialSeekDone = false;
         if (audio) {
@@ -500,7 +506,6 @@
                 seekToStartSegment();
                 initialSeekDone = true;
                 audio.play().then(() => {
-                    // Bazı tarayıcılarda play() sonrası 0'a çekilebildiği için kısa gecikmeyle tekrar 20. saniyeye hizala
                     if (Math.abs(audio.currentTime - START_TIME_SEC) > 1.5) {
                         seekToStartSegment();
                     }
@@ -522,7 +527,11 @@
         startTime = null;
         messageShown = false;
         messageBox.classList.remove('visible');
-        animationId = requestAnimationFrame(render);
+
+        requestAnimationFrame(() => {
+            resizeCanvas();
+            animationId = requestAnimationFrame(render);
+        });
     }
 
     startBtn.addEventListener('click', startExperience);
